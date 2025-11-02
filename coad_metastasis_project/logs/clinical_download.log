@@ -1,0 +1,448 @@
+   project          submitter_id       synchronous_malignancy
+ Length:461         Length:461         Length:461            
+ Class :character   Class :character   Class :character      
+ Mode  :character   Mode  :character   Mode  :character      
+                                                             
+                                                             
+                                                             
+                                                             
+ ajcc_pathologic_stage days_to_diagnosis created_datetime  
+ Length:461            Min.   :0         Length:461        
+ Class :character      1st Qu.:0         Class :character  
+ Mode  :character      Median :0         Mode  :character  
+                       Mean   :0                           
+                       3rd Qu.:0                           
+                       Max.   :0                           
+                       NA's   :2                           
+ last_known_disease_status tissue_or_organ_of_origin days_to_last_follow_up
+ Length:461                Length:461                Min.   :   0.0        
+ Class :character          Class :character          1st Qu.: 372.2        
+ Mode  :character          Mode  :character          Median : 657.0        
+                                                     Mean   : 830.3        
+                                                     3rd Qu.:1067.5        
+                                                     Max.   :4502.0        
+                                                     NA's   :3             
+ age_at_diagnosis primary_diagnosis  updated_datetime   prior_malignancy  
+ Min.   :11391    Length:461         Length:461         Length:461        
+ 1st Qu.:21519    Class :character   Class :character   Class :character  
+ Median :25143    Mode  :character   Mode  :character   Mode  :character  
+ Mean   :24613                                                            
+ 3rd Qu.:28428                                                            
+ Max.   :32872                                                            
+ NA's   :4                                                                
+ year_of_diagnosis    state           prior_treatment   
+ Min.   :1998      Length:461         Length:461        
+ 1st Qu.:2007      Class :character   Class :character  
+ Median :2009      Mode  :character   Mode  :character  
+ Mean   :2008                                           
+ 3rd Qu.:2010                                           
+ Max.   :2013                                           
+ NA's   :2                                              
+ diagnosis_is_primary_disease days_to_last_known_disease_status
+ Mode:logical                 Mode:logical                     
+ TRUE:460                     NA's:461                         
+ NA's:1                                                        
+                                                               
+                                                               
+                                                               
+                                                               
+ ajcc_staging_system_edition ajcc_pathologic_t  days_to_recurrence
+ Length:461                  Length:461         Mode:logical      
+ Class :character            Class :character   NA's:461          
+ Mode  :character            Mode  :character                     
+                                                                  
+                                                                  
+                                                                  
+                                                                  
+  morphology        ajcc_pathologic_n  ajcc_pathologic_m  residual_disease  
+ Length:461         Length:461         Length:461         Length:461        
+ Class :character   Class :character   Class :character   Class :character  
+ Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+ classification_of_tumor diagnosis_id       icd_10_code       
+ Length:461              Length:461         Length:461        
+ Class :character        Class :character   Class :character  
+ Mode  :character        Mode  :character   Mode  :character  
+                                                              
+                                                              
+                                                              
+                                                              
+ site_of_resection_or_biopsy tumor_grade        progression_or_recurrence
+ Length:461                  Length:461         Length:461               
+ Class :character            Class :character   Class :character         
+ Mode  :character            Mode  :character   Mode  :character         
+                                                                         
+                                                                         
+                                                                         
+                                                                         
+ tumor_of_origin     laterality        cigarettes_per_day alcohol_history   
+ Length:461         Length:461         Mode:logical       Length:461        
+ Class :character   Class :character   NA's:461           Class :character  
+ Mode  :character   Mode  :character                      Mode  :character  
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+ exposure_id        years_smoked   alcohol_intensity     race          
+ Length:461         Mode:logical   Mode:logical      Length:461        
+ Class :character   NA's:461       NA's:461          Class :character  
+ Mode  :character                                    Mode  :character  
+                                                                       
+                                                                       
+                                                                       
+                                                                       
+    gender           ethnicity         vital_status        age_at_index  
+ Length:461         Length:461         Length:461         Min.   :31.00  
+ Class :character   Class :character   Class :character   1st Qu.:58.00  
+ Mode  :character   Mode  :character   Mode  :character   Median :68.00  
+                                                          Mean   :66.88  
+                                                          3rd Qu.:77.00  
+                                                          Max.   :89.00  
+                                                          NA's   :2      
+ days_to_birth    year_of_birth  demographic_id     age_is_obfuscated
+ Min.   :-32872   Min.   :1964   Length:461         Mode :logical    
+ 1st Qu.:-28428   1st Qu.:1964   Class :character   FALSE:444        
+ Median :-25143   Median :1964   Mode  :character   TRUE :16         
+ Mean   :-24613   Mean   :1964                      NA's :1          
+ 3rd Qu.:-21519   3rd Qu.:1964                                       
+ Max.   :-11391   Max.   :1964                                       
+ NA's   :4        NA's   :460                                        
+ year_of_death  country_of_residence_at_enrollment days_to_death   
+ Mode:logical   Length:461                         Min.   :   0.0  
+ NA's:461       Class :character                   1st Qu.: 153.8  
+                Mode  :character                   Median : 375.5  
+                                                   Mean   : 626.5  
+                                                   3rd Qu.: 849.0  
+                                                   Max.   :3042.0  
+                                                   NA's   :359     
+ treatments_pharmaceutical_treatment_intent_type
+ Length:461                                     
+ Class :character                               
+ Mode  :character                               
+                                                
+                                                
+                                                
+                                                
+ treatments_pharmaceutical_treatment_id
+ Length:461                            
+ Class :character                      
+ Mode  :character                      
+                                       
+                                       
+                                       
+                                       
+ treatments_pharmaceutical_treatment_type
+ Length:461                              
+ Class :character                        
+ Mode  :character                        
+                                         
+                                         
+                                         
+                                         
+ treatments_pharmaceutical_therapeutic_agents
+ Length:461                                  
+ Class :character                            
+ Mode  :character                            
+                                             
+                                             
+                                             
+                                             
+ treatments_pharmaceutical_treatment_or_therapy
+ Length:461                                    
+ Class :character                              
+ Mode  :character                              
+                                               
+                                               
+                                               
+                                               
+ treatments_pharmaceutical_days_to_treatment_end
+ Length:461                                     
+ Class :character                               
+ Mode  :character                               
+                                                
+                                                
+                                                
+                                                
+ treatments_pharmaceutical_days_to_treatment_start
+ Length:461                                       
+ Class :character                                 
+ Mode  :character                                 
+                                                  
+                                                  
+                                                  
+                                                  
+ treatments_pharmaceutical_regimen_or_line_of_therapy
+ Length:461                                          
+ Class :character                                    
+ Mode  :character                                    
+                                                     
+                                                     
+                                                     
+                                                     
+ treatments_pharmaceutical_treatment_effect
+ Length:461                                
+ Class :character                          
+ Mode  :character                          
+                                           
+                                           
+                                           
+                                           
+ treatments_pharmaceutical_initial_disease_status
+ Length:461                                      
+ Class :character                                
+ Mode  :character                                
+                                                 
+                                                 
+                                                 
+                                                 
+ treatments_pharmaceutical_treatment_anatomic_site
+ Length:461                                       
+ Class :character                                 
+ Mode  :character                                 
+                                                  
+                                                  
+                                                  
+                                                  
+ treatments_pharmaceutical_treatment_outcome
+ Length:461                                 
+ Class :character                           
+ Mode  :character                           
+                                            
+                                            
+                                            
+                                            
+ treatments_pharmaceutical_clinical_trial_indicator
+ Length:461                                        
+ Class :character                                  
+ Mode  :character                                  
+                                                   
+                                                   
+                                                   
+                                                   
+ treatments_pharmaceutical_treatment_dose
+ Length:461                              
+ Class :character                        
+ Mode  :character                        
+                                         
+                                         
+                                         
+                                         
+ treatments_pharmaceutical_treatment_anatomic_sites
+ Length:461                                        
+ Class :character                                  
+ Mode  :character                                  
+                                                   
+                                                   
+                                                   
+                                                   
+ treatments_pharmaceutical_treatment_dose_units
+ Length:461                                    
+ Class :character                              
+ Mode  :character                              
+                                               
+                                               
+                                               
+                                               
+ treatments_pharmaceutical_prescribed_dose_units
+ Length:461                                     
+ Class :character                               
+ Mode  :character                               
+                                                
+                                                
+                                                
+                                                
+ treatments_pharmaceutical_route_of_administration
+ Length:461                                       
+ Class :character                                 
+ Mode  :character                                 
+                                                  
+                                                  
+                                                  
+                                                  
+ treatments_pharmaceutical_number_of_cycles
+ Length:461                                
+ Class :character                          
+ Mode  :character                          
+                                           
+                                           
+                                           
+                                           
+ treatments_pharmaceutical_prescribed_dose
+ Length:461                               
+ Class :character                         
+ Mode  :character                         
+                                          
+                                          
+                                          
+                                          
+ treatments_pharmaceutical_course_number
+ Length:461                             
+ Class :character                       
+ Mode  :character                       
+                                        
+                                        
+                                        
+                                        
+ treatments_pharmaceutical_number_of_fractions
+ Length:461                                   
+ Class :character                             
+ Mode  :character                             
+                                              
+                                              
+                                              
+                                              
+ treatments_radiation_treatment_intent_type treatments_radiation_treatment_id
+ Length:461                                 Length:461                       
+ Class :character                           Class :character                 
+ Mode  :character                           Mode  :character                 
+                                                                             
+                                                                             
+                                                                             
+                                                                             
+ treatments_radiation_treatment_type treatments_radiation_therapeutic_agents
+ Length:461                          Length:461                             
+ Class :character                    Class :character                       
+ Mode  :character                    Mode  :character                       
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+ treatments_radiation_treatment_or_therapy
+ Length:461                               
+ Class :character                         
+ Mode  :character                         
+                                          
+                                          
+                                          
+                                          
+ treatments_radiation_days_to_treatment_end
+ Length:461                                
+ Class :character                          
+ Mode  :character                          
+                                           
+                                           
+                                           
+                                           
+ treatments_radiation_days_to_treatment_start
+ Length:461                                  
+ Class :character                            
+ Mode  :character                            
+                                             
+                                             
+                                             
+                                             
+ treatments_radiation_regimen_or_line_of_therapy
+ Length:461                                     
+ Class :character                               
+ Mode  :character                               
+                                                
+                                                
+                                                
+                                                
+ treatments_radiation_treatment_effect
+ Length:461                           
+ Class :character                     
+ Mode  :character                     
+                                      
+                                      
+                                      
+                                      
+ treatments_radiation_initial_disease_status
+ Length:461                                 
+ Class :character                           
+ Mode  :character                           
+                                            
+                                            
+                                            
+                                            
+ treatments_radiation_treatment_anatomic_site
+ Length:461                                  
+ Class :character                            
+ Mode  :character                            
+                                             
+                                             
+                                             
+                                             
+ treatments_radiation_treatment_outcome
+ Length:461                            
+ Class :character                      
+ Mode  :character                      
+                                       
+                                       
+                                       
+                                       
+ treatments_radiation_clinical_trial_indicator
+ Length:461                                   
+ Class :character                             
+ Mode  :character                             
+                                              
+                                              
+                                              
+                                              
+ treatments_radiation_treatment_dose
+ Length:461                         
+ Class :character                   
+ Mode  :character                   
+                                    
+                                    
+                                    
+                                    
+ treatments_radiation_treatment_anatomic_sites
+ Length:461                                   
+ Class :character                             
+ Mode  :character                             
+                                              
+                                              
+                                              
+                                              
+ treatments_radiation_treatment_dose_units
+ Length:461                               
+ Class :character                         
+ Mode  :character                         
+                                          
+                                          
+                                          
+                                          
+ treatments_radiation_prescribed_dose_units
+ Length:461                                
+ Class :character                          
+ Mode  :character                          
+                                           
+                                           
+                                           
+                                           
+ treatments_radiation_route_of_administration
+ Length:461                                  
+ Class :character                            
+ Mode  :character                            
+                                             
+                                             
+                                             
+                                             
+ treatments_radiation_number_of_cycles treatments_radiation_prescribed_dose
+ Length:461                            Length:461                          
+ Class :character                      Class :character                    
+ Mode  :character                      Mode  :character                    
+                                                                           
+                                                                           
+                                                                           
+                                                                           
+ treatments_radiation_course_number treatments_radiation_number_of_fractions
+ Length:461                         Length:461                              
+ Class :character                   Class :character                        
+ Mode  :character                   Mode  :character                        
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+ bcr_patient_barcode
+ Length:461         
+ Class :character   
+ Mode  :character   
+                    
+                    
+                    
+                    
