@@ -1,0 +1,76 @@
+# Pipeline Configuration for CNV-Based Metastasis Prediction
+
+# TCGA Data Parameters
+tcga_project: "TCGA-COAD"
+data_types:
+  - "Copy Number Variation"
+  - "Gene Expression Quantification"
+  - "Protein Expression Quantification"
+  - "Clinical"
+
+# Analysis Parameters
+cnv_analysis:
+  min_segments: 10
+  significance_threshold: 0.05
+  cohens_d_threshold: 0.2
+
+gene_correlation:
+  min_correlation: 0.3
+  fdr_threshold: 0.05
+  sample_genes: 5000
+
+feature_selection:
+  mutual_info_top: 50
+  random_forest_top: 100
+  lasso_cv_folds: 5
+  anova_top: 50
+
+# Machine Learning Parameters
+ml_models:
+  test_size: 0.2
+  cv_folds: 5
+  random_state: 42
+  
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    min_samples_split: 10
+    class_weight: "balanced_subsample"
+  
+  xgboost:
+    n_estimators: 1000
+    max_depth: 6
+    learning_rate: 0.05
+    early_stopping_rounds: 50
+  
+  lightgbm:
+    n_estimators: 1000
+    max_depth: 6
+    learning_rate: 0.05
+    early_stopping_rounds: 50
+  
+  neural_network:
+    hidden_layers: [100, 50]
+    max_iter: 500
+    early_stopping: true
+
+# Resource Allocation
+resources:
+  small_job:
+    threads: 2
+    mem_mb: 4000
+  
+  medium_job:
+    threads: 4
+    mem_mb: 16000
+  
+  large_job:
+    threads: 8
+    mem_mb: 32000
+
+# Output Settings
+output:
+  save_figures: true
+  figure_format: "png"
+  figure_dpi: 300
+  save_intermediate: true
