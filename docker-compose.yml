@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  # Web Application
+  web:
+    build: .
+    container_name: coad_metastasis_web
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./results:/app/results
+      - ./data:/app/data
+      - ./app:/app/app
+    environment:
+      - FLASK_ENV=production
+      - FLASK_APP=app/flask_app.py
+    restart: unless-stopped
+    networks:
+      - coad_network
+    command: python app/flask_app.py
+
+  # Command-line prediction service
+  cli:
+    build: .
+    container_name: coad_metastasis_cli
+    volumes:
+      - ./results:/app/results
+      - ./data:/app/data
+      - ./src:/app/src
+    networks:
+      - coad_network
+    command: tail -f /dev/null  # Keep container running
+    
+networks:
+  coad_network:
+    driver: bridge
+
+volumes:
+  model_data:
+  results_data:
+```
+
+---
+
+### **Create `.dockerignore`**
+```
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Data
+data/raw/
+*.h5
+*.hdf5
+*.pkl.bz2
+
+# Results (except models)
+results/*/figures/
+results/*/tables/*.csv
+
+# Development
+.git/
+.gitignore
+.vscode/
+.idea/
+*.log
+.DS_Store
+
+# Documentation
+docs/_build/
+*.md
+
+# Tests
+tests/
+.pytest_cache/
