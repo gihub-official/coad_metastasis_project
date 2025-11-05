@@ -36,6 +36,8 @@
 
 This project provides a **production-ready, publication-quality** machine learning pipeline for predicting metastasis risk in colorectal cancer patients. It integrates multiple data types (CNV, gene expression, proteins, clinical data) from TCGA-COAD to deliver accurate, interpretable predictions.
 
+## TO REPLICATE THIS PROJECT FROM SCRATCH , THEN READ THE - COAD_Research_Implementation_Guide.docx
+
 ### 🔬 Scientific Background
 
 **Research Question**: Can Copy Number Variations (CNVs) predict liver/distant metastasis in colorectal cancer patients?
