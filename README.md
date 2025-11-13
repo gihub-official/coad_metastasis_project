@@ -8,6 +8,7 @@
 
 **A comprehensive machine learning platform for predicting liver/distant metastasis in colon adenocarcinoma (COAD) using multi-omics CNV signatures.**
 
+The link to the raw data can be found here - https://drive.google.com/drive/folders/1DXvoZ1cdQDrUQYXFSVbCjJDFiTOMlm3P?usp=drive_link
 ---
 
 ## 📋 Table of Contents
