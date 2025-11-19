@@ -10,7 +10,7 @@ library(SummarizedExperiment)
 library(dplyr)
 
 # Set working directory
-setwd("~/coad_metastasis_project")
+setwd("coad_metastasis_project")
 
 # Create output directories
 dir.create("data/raw/cnv", recursive = TRUE, showWarnings = FALSE)
@@ -105,6 +105,7 @@ tryCatch({
     access = "open"
   )
   
+  
   # Get query results for mapping
   rnaseq_results <- getResults(query_rnaseq)
   
@@ -137,32 +138,98 @@ tryCatch({
     cat("   ✓ Most files already downloaded\n")
   }
   
-  # Prepare the data
-  cat("   Preparing RNA-Seq data matrix...\n")
-  rnaseq_data <- GDCprepare(query_rnaseq, directory = "data/raw/rnaseq")
+  cat("\n   Preparing RNA-Seq data matrix in chunks (to prevent crashing)...\n")
   
-  # Save as RDS
-  saveRDS(rnaseq_data, "data/raw/rnaseq/rnaseq_data.rds")
+  # 1. Get all barcodes
+  all_barcodes <- rnaseq_results$cases
   
-  # Extract count matrix
-  counts <- assay(rnaseq_data, "unstranded")
-  count_df <- as.data.frame(counts)
-  count_df$gene_id <- rownames(count_df)
+  # 2. Define chunk size (50 samples at a time)
+  chunk_size <- 25
+  barcode_chunks <- split(all_barcodes, ceiling(seq_along(all_barcodes) / chunk_size))
   
-  # Reorder columns: gene_id first, then samples
-  count_df <- count_df[, c("gene_id", setdiff(names(count_df), "gene_id"))]
+  # 3. Initialize containers
+  master_counts <- NULL
+  master_gene_info <- NULL
   
-  write.csv(count_df, "data/raw/rnaseq/gene_expression_counts.csv", row.names = FALSE)
+  # 4. Loop through chunks
+  for (i in seq_along(barcode_chunks)) {
+    chunk_barcodes <- barcode_chunks[[i]]
+    cat(sprintf("   Processing chunk %d of %d (%d samples)...\n", i, length(barcode_chunks), length(chunk_barcodes)))
+    
+    tryCatch({
+      # Create a mini-query for just these samples
+      query_chunk <- GDCquery(
+        project = "TCGA-COAD",
+        data.category = "Transcriptome Profiling",
+        data.type = "Gene Expression Quantification",
+        workflow.type = "STAR - Counts",
+        access = "open",
+        barcode = chunk_barcodes
+      )
+      
+      # Prepare just this chunk
+      se_chunk <- GDCprepare(query_chunk, directory = "data/raw/rnaseq")
+      
+      # Extract counts
+      counts_chunk <- assay(se_chunk, "unstranded")
+      
+      # Save gene info (only need to do this once)
+      if (is.null(master_gene_info)) {
+        master_gene_info <- as.data.frame(rowData(se_chunk))
+      }
+      
+      # Merge counts
+      if (is.null(master_counts)) {
+        master_counts <- as.data.frame(counts_chunk)
+      } else {
+        master_counts <- cbind(master_counts, as.data.frame(counts_chunk))
+      }
+      
+      # Clean up memory
+      rm(query_chunk, se_chunk, counts_chunk)
+      gc()
+      
+    }, error = function(e_inner) {
+      cat(sprintf("   ! Warning: Error in chunk %d: %s\n", i, e_inner$message))
+    })
+  }
+  
+  # 5. Save the final merged files
+  cat("   ✓ Merging complete. Saving to CSV...\n")
+  
+  # Add gene_id column
+  master_counts$gene_id <- rownames(master_counts)
+  master_counts <- master_counts[, c("gene_id", setdiff(names(master_counts), "gene_id"))]
+  
+  write.csv(master_counts, "data/raw/rnaseq/gene_expression_counts.csv", row.names = FALSE)
   
   # Save gene annotations
-  gene_info <- as.data.frame(rowData(rnaseq_data))
-  write.csv(gene_info, "data/raw/rnaseq/gene_annotations.csv", row.names = FALSE)
+  if (!is.null(master_gene_info)) {
+    write.csv(master_gene_info, "data/raw/rnaseq/gene_annotations.csv", row.names = FALSE)
+  }
   
-  cat("   ✓ RNA-Seq data prepared:", nrow(counts), "genes x", ncol(counts), "samples\n\n")
+  cat("   ✓ RNA-Seq data prepared:", nrow(master_counts), "genes x", ncol(master_counts)-1, "samples\n\n")
   
 }, error = function(e) {
   cat("   ✗ Error:", conditionMessage(e), "\n\n")
 })
+
+# 5. Finalize and Save
+cat("\n   ✓ Merging complete. Saving final files...\n")
+
+# Add gene_id column to the front
+master_counts$gene_id <- rownames(master_counts)
+master_counts <- master_counts[, c("gene_id", setdiff(names(master_counts), "gene_id"))]
+
+# Save to CSV
+write.csv(master_counts, "data/raw/rnaseq/gene_expression_counts.csv", row.names = FALSE)
+
+# Save Gene Annotations
+if (!is.null(master_gene_info)) {
+  write.csv(master_gene_info, "data/raw/rnaseq/gene_annotations.csv", row.names = FALSE)
+}
+
+cat("   ✓ SUCCESS: Saved gene_expression_counts.csv with", ncol(master_counts)-1, "samples.\n")
 
 # =============================================================================
 # 4. CREATE MASTER SAMPLE MAPPING FILE
