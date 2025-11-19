@@ -184,7 +184,7 @@ def check_processed_cnv():
     
     # Check processed CNV files
     cnv_files = [
-        Path("data/processed/cnv/cnv_features_samples.csv"),
+        Path("data/processed/cnv/cnv_features_patient.csv"),
         Path("data/processed/cnv/cnv_segments_combined.csv")
     ]
     
@@ -219,7 +219,7 @@ def check_all_processed_data():
     
     data_types = {
         'clinical': 'clinical/clinical_processed.csv',
-        'cnv': 'cnv/cnv_features_samples.csv', 
+        'cnv': 'cnv/cnv_features_patient.csv', 
         'rnaseq': 'rnaseq/rnaseq_ml_ready.csv',
         'proteomics': 'proteomics/proteomics_ml_ready.csv'
     }
